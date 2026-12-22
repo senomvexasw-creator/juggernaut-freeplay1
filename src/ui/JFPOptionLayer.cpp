@@ -97,7 +97,7 @@ bool JFPOptionLayer::init() {
     resetBtnMenu->setScale(0.7f);
     resetBtnMenu->setAnchorPoint({1, 0});
     resetBtnMenu->setPosition({windowDim.width - resetBtnMenu->getContentSize().width - 25.f, 25.f});
-    resetBtn->setPositionX(resetBtnMenu->getContentSize().width);
+  auto newScene = PlayLayer::scene(level, false);
     resetBtnMenu->addChild(resetBtn);
     addChild(resetBtnMenu);
 
@@ -135,7 +135,7 @@ void JFPOptionLayer::keyBackClicked() {
 
     if (!GameManager::sharedState()->getGameVariable("0122") &&
         CCDirector::sharedDirector()->getRunningScene() != nullptr) {
-        auto bgmPath = geode::utils::string::pathToString(Mod::get()->getResourcesDir() / "jfpLoop.mp3");
+    auto bgmPath = (Mod::get()->getResourcesDir() / "jfpLoop.mp3").string();
         auto* engine = FMODAudioEngine::get();
         if (engine) {
             engine->playMusic(bgmPath, true, 1.0f, 1);
@@ -148,7 +148,7 @@ void JFPOptionLayer::onBack(CCObject* object) {
 
     if (!GameManager::sharedState()->getGameVariable("0122") &&
         CCDirector::sharedDirector()->getRunningScene() != nullptr) {
-        auto bgmPath = geode::utils::string::pathToString(Mod::get()->getResourcesDir() / "jfpLoop.mp3");
+       auto bgmPath = (Mod::get()->getResourcesDir() / "jfpLoop.mp3").string();
         auto* engine = FMODAudioEngine::get();
         if (engine) {
             engine->playMusic(bgmPath, true, 1.0f, 1);
