@@ -24,8 +24,7 @@
 	},
 	"dependencies": {
 		"hjfod.gmd-api": ">=v1.5.0",
-		"geode.node-ids": ">=v1.25.1",
-		"alphalaneous.editortab_api": ">=3.0.4"		
+		"geode.node-ids": ">=v1.25.1"
 	},
 	"tags": [
 		"gameplay",
