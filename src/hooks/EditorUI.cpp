@@ -174,8 +174,9 @@ class $modify(EditorUI) {
             textLabel->setScale(0.4f);
             return textLabel;
         });
-            #endif
+            
 
         return true;
     }
 };
+#endif
