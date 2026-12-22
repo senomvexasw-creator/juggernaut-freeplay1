@@ -1,7 +1,7 @@
 // Copyright 2025 GDSRWave
 #include <string>
 #include <Geode/Geode.hpp>
-#include <alphalaneous.editortab_api/include/EditorTabAPI.hpp>
+#include <alphalaneous.editortab_api/API.hpp>
 #include "../utils/Theming.hpp"
 
 using namespace geode::prelude;
