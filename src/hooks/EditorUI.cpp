@@ -1,4 +1,5 @@
 // Copyright 2025 GDSRWave
+#if 0
 #include <string>
 #include <Geode/Geode.hpp>
 #include <alphalaneous.editortab_api/API.hpp>
@@ -172,6 +173,7 @@ class $modify(EditorUI) {
             CCLabelBMFont* textLabel = CCLabelBMFont::create("JFP", "bigFont.fnt");
             textLabel->setScale(0.4f);
             return textLabel;
+                #endif
         });
 
         return true;
