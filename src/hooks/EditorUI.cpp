@@ -173,8 +173,8 @@ class $modify(EditorUI) {
             CCLabelBMFont* textLabel = CCLabelBMFont::create("JFP", "bigFont.fnt");
             textLabel->setScale(0.4f);
             return textLabel;
-                #endif
         });
+            #endif
 
         return true;
     }
