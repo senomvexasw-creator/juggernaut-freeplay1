@@ -1,5 +1,4 @@
 // Copyright 2025 GDSRWave
-#pragma once
 
 #include <memory>
 #include <string>
@@ -80,11 +79,11 @@ class ReloadThemesBtnNodeV3 : public SettingNodeV3 {
     }
 
     void onClickReload(CCObject*) {
-        std::filesystem::path srcDir = Mod::get()->getResourcesDir();
+        std::filesystem::path srcDir = Mod::get()->getResourcesDir().string();
         std::vector<std::string> themeFiles;
         for (const auto& fileName :
                 std::filesystem::directory_iterator(srcDir)) {
-            auto fileStr = geode::utils::string::pathToString(fileName.path().filename());
+            auto fileStr = fileName.path().filename().string();
             if (fileStr.size() >= 5 &&
                     fileStr.substr(fileStr.size() - 5) == ".jfpt") {
                 themeFiles.push_back(fileStr);
@@ -135,6 +134,10 @@ SettingNodeV3* ReloadThemesBtn::createNode(float width) {
         std::static_pointer_cast<ReloadThemesBtn>(shared_from_this()), width);
 }
 
+$execute {
+    (void) Mod::get()->registerCustomSettingType(
+        "reload-themes", &ReloadThemesBtn::parse);
+}
 $execute {
     (void) Mod::get()->registerCustomSettingType(
         "reload-themes", &ReloadThemesBtn::parse);
