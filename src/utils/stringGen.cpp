@@ -27,13 +27,13 @@ static void orientationShift(int prevO[11], int newO) {
 
 void exportLvlStringGMD(std::filesystem::path const& path, std::string ld1) {
     auto lvlData = ByteVector(ld1.begin(), ld1.end());
-    (void) file::writeBinary(path, lvlData);
+    (void) file::writeBinary(path.string(), lvlData);
 }
 
 std::string jfpPackString(const std::string& level, uint32_t seed,
         JFPSong song, bool compress) {
     std::string b64;
-    if (compress) b64 = ZipUtils::compressString(level, true, 0);
+    if (compress) b64 = ZipUtils::compressString(level, true, -1, 0);
     else b64 = level;
     std::string desc = fmt::format("ninja v1 {}", exportSettings(getSettings(JFPGen::JFPBiome::Juggernaut)));
 
@@ -61,14 +61,14 @@ std::string jfpStringGen(bool compress) {
     if (Mod::get()->getSavedValue<bool>("opt-0-theme-shuffling", false)) {
         std::mt19937 themeRNG(Mod::get()->getSavedValue<uint32_t>("global-seed", 1));
 
-        auto modSavePath = Mod::get()->getSaveDir();
+        std::filesystem::path modSavePath = Mod::get()->getSaveDir().string();
         auto themesDir = modSavePath / "themes" / "shuffle";
         if (!std::filesystem::is_directory(themesDir)) setupJFPDirectories();
 
         std::vector<std::string> themeFiles;
         for (const auto& entry : std::filesystem::recursive_directory_iterator(themesDir)) {
             if (entry.is_regular_file()) {
-                auto filename = geode::utils::string::pathToString(std::filesystem::relative(entry.path(), modSavePath / "themes"));
+                auto filename = std::filesystem::relative(entry.path(), modSavePath / "themes").string();
                 if (filename.size() <= 5 || filename.substr(filename.size() - 5) != ".jfpt") {
                     continue;
                 }
