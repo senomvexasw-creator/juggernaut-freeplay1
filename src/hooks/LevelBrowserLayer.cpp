@@ -74,23 +74,4 @@ class $modify(LBGenerateLevelLayer, LevelBrowserLayer) {
         newScene->addChild(newLayer);
         CCDirector::sharedDirector()->replaceScene(newScene);
     }
-
-        // infer filetype, should always be .gmd for us
-        jfpImport.tryInferType();  // .gmd
-        // convert to GJGameLevel
-        auto jfpResult = jfpImport.intoLevel();
-        if (jfpResult.isErr()) return FLAlertLayer::create(
-            "Import Error", jfpResult.unwrapErr(), "Sure thing...")->show();
-
-        // Insert level object into local list
-        LocalLevelManager::get()->m_localLevels->insertObject(
-            jfpResult.unwrap(), 0);
-
-        // create new scene
-        auto newScene = CCScene::create();
-        auto newLayer = LevelBrowserLayer::create(
-            GJSearchObject::create(SearchType::MyLevels));
-        newScene->addChild(newLayer);
-        CCDirector::sharedDirector()->replaceScene(newScene);
-    }
 };
