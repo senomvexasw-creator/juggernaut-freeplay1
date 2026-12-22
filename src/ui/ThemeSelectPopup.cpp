@@ -55,13 +55,13 @@ bool ThemeSelectPopup::setup(std::string const& value) {
     std::string themeName =
         Mod::get()->getSavedValue<std::string>("active-theme");
 
-    auto modSavePath = Mod::get()->getSaveDir();
+    std::filesystem::path modSavePath = Mod::get()->getSaveDir().string();
     auto themesDir = modSavePath / "themes";
     if (!std::filesystem::is_directory(themesDir)) setupJFPDirectories(true);
 
     for (const auto& entry : std::filesystem::recursive_directory_iterator(themesDir)) {
         if (entry.is_regular_file()) {
-            auto filename = geode::utils::string::pathToString(std::filesystem::relative(entry.path(), themesDir));
+            auto filename = std::filesystem::relative(entry.path(), themesDir).string();
             if (filename.size() <= 5 || filename.substr(filename.size() - 5) != ".jfpt") {
                 continue;
             }
@@ -326,11 +326,11 @@ void ThemeSelectPopup::onClickReload(CCObject* object) {
 }
 
 void ThemeSelectPopup::onReload(CCObject* object, bool update) {
-    std::filesystem::path srcDir = Mod::get()->getResourcesDir();
+    std::filesystem::path srcDir = Mod::get()->getResourcesDir().string();
     std::vector<std::string> themeFiles;
     for (const auto& fileName :
             std::filesystem::directory_iterator(srcDir)) {
-        auto fileStr = geode::utils::string::pathToString(fileName.path().filename());
+        auto fileStr = fileName.path().filename().string();
         if (fileStr.size() >= 5 &&
                 fileStr.substr(fileStr.size() - 5) == ".jfpt") {
             themeFiles.push_back(fileStr);
