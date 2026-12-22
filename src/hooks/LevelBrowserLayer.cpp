@@ -50,8 +50,8 @@ class $modify(LBGenerateLevelLayer, LevelBrowserLayer) {
         // Special thanks to HJFod for their work on GDShare and GMD-API,
         // which was used as reference here - https://github.com/HJfod
         std::srand(std::time(0));
-        std::filesystem::path waveman = Mod::get()->getSaveDir() / "waveman.gmd";
-   std::filesystem::path waveman = (Mod::get()->getSaveDir() / "waveman.gmd").string();
+   auto levelString = JFPGen::getLvlString();
+        std::filesystem::path waveman = (Mod::get()->getSaveDir() / "waveman.gmd").string();
         if (levelString.empty()) return;
         JFPGen::exportLvlStringGMD(waveman, levelString);
         auto jfpImport = ImportGmdFile::from(waveman);
