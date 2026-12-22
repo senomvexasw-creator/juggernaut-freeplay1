@@ -193,7 +193,3 @@ CCScene* JFPOptionLayer::scene() {
     scene->addChild(layer);
     return scene;
 }
-    auto layer = JFPOptionLayer::create();
-    scene->addChild(layer);
-    return scene;
-}
