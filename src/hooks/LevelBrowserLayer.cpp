@@ -44,17 +44,36 @@ class $modify(LBGenerateLevelLayer, LevelBrowserLayer) {
         return true;
     }
 
-    // waveman button callback -- return type here must be void and parameter
+   // waveman button callback -- return type here must be void and parameter
     // must be CCObject*
     void onGenButton(CCObject*) {
         // Special thanks to HJFod for their work on GDShare and GMD-API,
         // which was used as reference here - https://github.com/HJfod
         std::srand(std::time(0));
-   auto levelString = JFPGen::getLvlString();
         std::filesystem::path waveman = (Mod::get()->getSaveDir() / "waveman.gmd").string();
+        std::string levelString = JFPGen::jfpStringGen(true);
         if (levelString.empty()) return;
         JFPGen::exportLvlStringGMD(waveman, levelString);
         auto jfpImport = ImportGmdFile::from(waveman);
+
+        // infer filetype, should always be .gmd for us
+        jfpImport.tryInferType();  // .gmd
+        // convert to GJGameLevel
+        auto jfpResult = jfpImport.intoLevel();
+        if (jfpResult.isErr()) return FLAlertLayer::create(
+            "Import Error", jfpResult.unwrapErr(), "Sure thing...")->show();
+
+        // Insert level object into local list
+        LocalLevelManager::get()->m_localLevels->insertObject(
+            jfpResult.unwrap(), 0);
+
+        // create new scene
+        auto newScene = CCScene::create();
+        auto newLayer = LevelBrowserLayer::create(
+            GJSearchObject::create(SearchType::MyLevels));
+        newScene->addChild(newLayer);
+        CCDirector::sharedDirector()->replaceScene(newScene);
+    }
 
         // infer filetype, should always be .gmd for us
         jfpImport.tryInferType();  // .gmd
