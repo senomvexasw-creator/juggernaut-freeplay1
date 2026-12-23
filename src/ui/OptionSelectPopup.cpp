@@ -45,7 +45,9 @@ bool OptionSelectPopup::setup(std::string const& value) {
     );
 
     m_mainLayer->addChildAtPosition(scrlLayer, Anchor::Center);
-    scrlLayer->addChildAtPosition(m_scrl, Anchor::BottomLeft);
+   m_scrl->setAnchorPoint({0.f, 0.f});
+    m_scrl->setPosition({0.f, 0.f});
+    scrlLayer->addChild(m_scrl);
 
     auto scrollbar = Scrollbar::create(m_scrl);
     m_mainLayer->addChildAtPosition(
